@@ -1,0 +1,121 @@
+<?php # [BlazeVersion]:{v3} ?>
+<?php
+if (!function_exists('__7af74949f4423467ec4c2e40f7f55669')):
+function __7af74949f4423467ec4c2e40f7f55669($__blaze, $__data = [], $__attributes = [], $__slots = [], $__this = null) {
+$__env = $__blaze->env;
+$__slots['slot'] ??= new \Illuminate\View\ComponentSlot('');
+if (($__data['attributes'] ?? null) instanceof \Illuminate\View\ComponentAttributeBag) { $__data = $__data + $__data['attributes']->all(); unset($__data['attributes']); }
+extract($__slots, EXTR_SKIP); unset($__slots);
+extract($__data, EXTR_SKIP);
+$attributes = new \Livewire\Blaze\Runtime\BlazeAttributeBag($__attributes);
+unset($__data, $__attributes);
+ob_start();
+?>
+
+
+<?php
+extract(Flux::forwardedAttributes($attributes, [
+    'name',
+    'descriptionTrailing',
+    'description',
+    'label',
+    'badge',
+]));
+?>
+
+<?php $descriptionTrailing = $descriptionTrailing ??= $attributes->pluck('description:trailing'); ?>
+
+<?php
+$__defaults = [
+    'name' => $attributes->whereStartsWith('wire:model')->first(),
+    'descriptionTrailing' => null,
+    'description' => null,
+    'label' => null,
+    'badge' => null,
+];
+$name ??= $attributes['name'] ?? $__defaults['name']; unset($attributes['name']);
+$descriptionTrailing ??= $attributes['description-trailing'] ?? $attributes['descriptionTrailing'] ?? $__defaults['descriptionTrailing']; unset($attributes['descriptionTrailing'], $attributes['description-trailing']);
+$description ??= $attributes['description'] ?? $__defaults['description']; unset($attributes['description']);
+$label ??= $attributes['label'] ?? $__defaults['label']; unset($attributes['label']);
+$badge ??= $attributes['badge'] ?? $__defaults['badge']; unset($attributes['badge']);
+unset($__defaults);
+?>
+
+<?php if (isset($label) || isset($description) || isset($descriptionTrailing)): ?>
+    <?php
+
+        $fieldAttributes = Flux::attributesAfter('field:', $attributes, []);
+        $labelAttributes = Flux::attributesAfter('label:', $attributes, ['badge' => $badge]);
+        $descriptionAttributes = Flux::attributesAfter('description:', $attributes, []);
+        $errorAttributes = Flux::attributesAfter('error:', $attributes, ['name' => $name]);
+    ?>
+    <?php if (!function_exists('__f6662b4782b5048ed919d316b6c54b00')) { require $__blaze->compile('C:\Users\dev.penniel\Herd\bookings\vendor\livewire\flux\stubs\resources\views\flux/field.blade.php'); } ?>
+<?php if (isset($__slotsf6662b4782b5048ed919d316b6c54b00)) { $__slotsStackf6662b4782b5048ed919d316b6c54b00[] = $__slotsf6662b4782b5048ed919d316b6c54b00; } ?>
+<?php if (isset($__dataf6662b4782b5048ed919d316b6c54b00)) { $__dataStackf6662b4782b5048ed919d316b6c54b00[] = $__dataf6662b4782b5048ed919d316b6c54b00; } ?>
+<?php $__dataf6662b4782b5048ed919d316b6c54b00 = ['attributes' => $fieldAttributes]; ?>
+<?php $__slotsf6662b4782b5048ed919d316b6c54b00 = []; ?>
+<?php $__blaze->pushData($__dataf6662b4782b5048ed919d316b6c54b00); ?>
+<?php ob_start(); ?>
+        <?php if (isset($label)): ?>
+            <?php if (!function_exists('__c53499267782315dee62d0758926d447')) { require $__blaze->compile('C:\Users\dev.penniel\Herd\bookings\vendor\livewire\flux\stubs\resources\views\flux/label.blade.php'); } ?>
+<?php if (isset($__slotsc53499267782315dee62d0758926d447)) { $__slotsStackc53499267782315dee62d0758926d447[] = $__slotsc53499267782315dee62d0758926d447; } ?>
+<?php if (isset($__datac53499267782315dee62d0758926d447)) { $__dataStackc53499267782315dee62d0758926d447[] = $__datac53499267782315dee62d0758926d447; } ?>
+<?php $__datac53499267782315dee62d0758926d447 = ['attributes' => $labelAttributes]; ?>
+<?php $__slotsc53499267782315dee62d0758926d447 = []; ?>
+<?php $__blaze->pushData($__datac53499267782315dee62d0758926d447); ?>
+<?php ob_start(); ?><?php echo e($label); ?><?php $__slotsc53499267782315dee62d0758926d447['slot'] = new \Illuminate\View\ComponentSlot($__blaze->processPassthroughContent('trim', trim(ob_get_clean())), []); ?>
+<?php $__blaze->pushSlots($__slotsc53499267782315dee62d0758926d447); ?>
+<?php __c53499267782315dee62d0758926d447($__blaze, $__datac53499267782315dee62d0758926d447, $__blaze->mergeAttributes(['attributes' => $__datac53499267782315dee62d0758926d447['attributes']]), $__slotsc53499267782315dee62d0758926d447, $__this ?? (isset($this) ? $this : null)); ?>
+<?php if (! empty($__slotsStackc53499267782315dee62d0758926d447)) { $__slotsc53499267782315dee62d0758926d447 = array_pop($__slotsStackc53499267782315dee62d0758926d447); } ?>
+<?php if (! empty($__dataStackc53499267782315dee62d0758926d447)) { $__datac53499267782315dee62d0758926d447 = array_pop($__dataStackc53499267782315dee62d0758926d447); } ?>
+<?php $__blaze->popData(); ?>
+        <?php endif; ?>
+
+        <?php if (isset($description)): ?>
+            <?php if (!function_exists('__f93e77105458026e25db7944012743fd')) { require $__blaze->compile('C:\Users\dev.penniel\Herd\bookings\vendor\livewire\flux\stubs\resources\views\flux/description.blade.php'); } ?>
+<?php if (isset($__slotsf93e77105458026e25db7944012743fd)) { $__slotsStackf93e77105458026e25db7944012743fd[] = $__slotsf93e77105458026e25db7944012743fd; } ?>
+<?php if (isset($__dataf93e77105458026e25db7944012743fd)) { $__dataStackf93e77105458026e25db7944012743fd[] = $__dataf93e77105458026e25db7944012743fd; } ?>
+<?php $__dataf93e77105458026e25db7944012743fd = ['attributes' => $descriptionAttributes]; ?>
+<?php $__slotsf93e77105458026e25db7944012743fd = []; ?>
+<?php $__blaze->pushData($__dataf93e77105458026e25db7944012743fd); ?>
+<?php ob_start(); ?><?php echo e($description); ?><?php $__slotsf93e77105458026e25db7944012743fd['slot'] = new \Illuminate\View\ComponentSlot($__blaze->processPassthroughContent('trim', trim(ob_get_clean())), []); ?>
+<?php $__blaze->pushSlots($__slotsf93e77105458026e25db7944012743fd); ?>
+<?php __f93e77105458026e25db7944012743fd($__blaze, $__dataf93e77105458026e25db7944012743fd, $__blaze->mergeAttributes(['attributes' => $__dataf93e77105458026e25db7944012743fd['attributes']]), $__slotsf93e77105458026e25db7944012743fd, $__this ?? (isset($this) ? $this : null)); ?>
+<?php if (! empty($__slotsStackf93e77105458026e25db7944012743fd)) { $__slotsf93e77105458026e25db7944012743fd = array_pop($__slotsStackf93e77105458026e25db7944012743fd); } ?>
+<?php if (! empty($__dataStackf93e77105458026e25db7944012743fd)) { $__dataf93e77105458026e25db7944012743fd = array_pop($__dataStackf93e77105458026e25db7944012743fd); } ?>
+<?php $__blaze->popData(); ?>
+        <?php endif; ?>
+
+        <?php echo e($slot); ?>
+
+
+        
+        [STARTCOMPILEDUNBLAZE:cby6Ic1erm]<?php \Livewire\Blaze\Unblaze::storeScope("cby6Ic1erm", scope: ['attributes' => $errorAttributes->getAttributes()]) ?><?php \Livewire\Blaze\Unblaze::storeReplacement("cby6Ic1erm", "CiAgICAgICAgPGZsdXg6ZXJyb3IgOmF0dHJpYnV0ZXM9Im5ldyBcSWxsdW1pbmF0ZVxWaWV3XENvbXBvbmVudEF0dHJpYnV0ZUJhZygkc2NvcGVbJ2F0dHJpYnV0ZXMnXSkiIC8+CiAgICAgICAg") ?>[ENDCOMPILEDUNBLAZE:cby6Ic1erm]
+
+        <?php if (isset($descriptionTrailing)): ?>
+            <?php if (!function_exists('__f93e77105458026e25db7944012743fd')) { require $__blaze->compile('C:\Users\dev.penniel\Herd\bookings\vendor\livewire\flux\stubs\resources\views\flux/description.blade.php'); } ?>
+<?php if (isset($__slotsf93e77105458026e25db7944012743fd)) { $__slotsStackf93e77105458026e25db7944012743fd[] = $__slotsf93e77105458026e25db7944012743fd; } ?>
+<?php if (isset($__dataf93e77105458026e25db7944012743fd)) { $__dataStackf93e77105458026e25db7944012743fd[] = $__dataf93e77105458026e25db7944012743fd; } ?>
+<?php $__dataf93e77105458026e25db7944012743fd = ['attributes' => $descriptionAttributes]; ?>
+<?php $__slotsf93e77105458026e25db7944012743fd = []; ?>
+<?php $__blaze->pushData($__dataf93e77105458026e25db7944012743fd); ?>
+<?php ob_start(); ?><?php echo e($descriptionTrailing); ?><?php $__slotsf93e77105458026e25db7944012743fd['slot'] = new \Illuminate\View\ComponentSlot($__blaze->processPassthroughContent('trim', trim(ob_get_clean())), []); ?>
+<?php $__blaze->pushSlots($__slotsf93e77105458026e25db7944012743fd); ?>
+<?php __f93e77105458026e25db7944012743fd($__blaze, $__dataf93e77105458026e25db7944012743fd, $__blaze->mergeAttributes(['attributes' => $__dataf93e77105458026e25db7944012743fd['attributes']]), $__slotsf93e77105458026e25db7944012743fd, $__this ?? (isset($this) ? $this : null)); ?>
+<?php if (! empty($__slotsStackf93e77105458026e25db7944012743fd)) { $__slotsf93e77105458026e25db7944012743fd = array_pop($__slotsStackf93e77105458026e25db7944012743fd); } ?>
+<?php if (! empty($__dataStackf93e77105458026e25db7944012743fd)) { $__dataf93e77105458026e25db7944012743fd = array_pop($__dataStackf93e77105458026e25db7944012743fd); } ?>
+<?php $__blaze->popData(); ?>
+        <?php endif; ?>
+    <?php $__slotsf6662b4782b5048ed919d316b6c54b00['slot'] = new \Illuminate\View\ComponentSlot($__blaze->processPassthroughContent('trim', trim(ob_get_clean())), []); ?>
+<?php $__blaze->pushSlots($__slotsf6662b4782b5048ed919d316b6c54b00); ?>
+<?php __f6662b4782b5048ed919d316b6c54b00($__blaze, $__dataf6662b4782b5048ed919d316b6c54b00, $__blaze->mergeAttributes(['attributes' => $__dataf6662b4782b5048ed919d316b6c54b00['attributes']]), $__slotsf6662b4782b5048ed919d316b6c54b00, $__this ?? (isset($this) ? $this : null)); ?>
+<?php if (! empty($__slotsStackf6662b4782b5048ed919d316b6c54b00)) { $__slotsf6662b4782b5048ed919d316b6c54b00 = array_pop($__slotsStackf6662b4782b5048ed919d316b6c54b00); } ?>
+<?php if (! empty($__dataStackf6662b4782b5048ed919d316b6c54b00)) { $__dataf6662b4782b5048ed919d316b6c54b00 = array_pop($__dataStackf6662b4782b5048ed919d316b6c54b00); } ?>
+<?php $__blaze->popData(); ?>
+<?php else: ?>
+    <?php echo e($slot); ?>
+
+<?php endif; ?>
+<?php
+echo $__blaze->processPassthroughContent('ltrim', ltrim(ob_get_clean()));
+} endif; ?><?php /**PATH C:\Users\dev.penniel\Herd\bookings\vendor\livewire\flux\stubs\resources\views\flux/with-field.blade.php ENDPATH**/ ?>

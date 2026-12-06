@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Property photo placeholder">
+    <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#12645c" />
+            <stop offset="100%" stop-color="#79d3c0" />
+        </linearGradient>
+        <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ead9b8" />
+            <stop offset="100%" stop-color="#cda15f" />
+        </linearGradient>
+    </defs>
+    <rect width="800" height="600" fill="url(#sky)" />
+    <circle cx="640" cy="120" r="55" fill="#fbf8f1" opacity="0.85" />
+    <path d="M0 420 Q 200 360 400 410 T 800 390 V600 H0 Z" fill="url(#sand)" opacity="0.9" />
+    <path d="M0 470 Q 220 420 420 470 T 800 450 V600 H0 Z" fill="#0b1f2a" opacity="0.28" />
+    <g fill="#0b1f2a" opacity="0.75">
+        <rect x="120" y="300" width="200" height="130" rx="8" />
+        <rect x="340" y="340" width="120" height="90" rx="8" />
+        <rect x="480" y="280" width="180" height="150" rx="8" />
+    </g>
+    <g fill="#fbf8f1" opacity="0.85">
+        <rect x="140" y="320" width="40" height="34" rx="4" />
+        <rect x="200" y="320" width="40" height="34" rx="4" />
+        <rect x="260" y="320" width="40" height="34" rx="4" />
+        <rect x="360" y="360" width="32" height="28" rx="4" />
+        <rect x="410" y="360" width="32" height="28" rx="4" />
+        <rect x="500" y="300" width="44" height="36" rx="4" />
+        <rect x="560" y="300" width="44" height="36" rx="4" />
+        <rect x="500" y="356" width="44" height="36" rx="4" />
+        <rect x="560" y="356" width="44" height="36" rx="4" />
+    </g>
+</svg>

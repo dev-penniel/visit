@@ -1,0 +1,265 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f5f5f5;
+    --color-zinc-200: #e5e5e5;
+    --color-zinc-300: #d4d4d4;
+    --color-zinc-400: #a3a3a3;
+    --color-zinc-500: #737373;
+    --color-zinc-600: #525252;
+    --color-zinc-700: #404040;
+    --color-zinc-800: #262626;
+    --color-zinc-900: #171717;
+    --color-zinc-950: #0a0a0a;
+
+    /* BookStay brand palette */
+    --color-brand-50: #eefaf6;
+    --color-brand-100: #d5f3ea;
+    --color-brand-200: #aee7d8;
+    --color-brand-300: #79d3c0;
+    --color-brand-400: #43b8a3;
+    --color-brand-500: #239c8a;
+    --color-brand-600: #147d71;
+    --color-brand-700: #12645c;
+    --color-brand-800: #12504b;
+    --color-brand-900: #11423e;
+    --color-brand-950: #062521;
+
+    --color-sand-50: #fbf8f1;
+    --color-sand-100: #f5eddc;
+    --color-sand-200: #ead9b8;
+    --color-sand-300: #dcbf8c;
+    --color-sand-400: #cda15f;
+    --color-sand-500: #c08a43;
+    --color-sand-600: #a97037;
+    --color-sand-700: #8b552f;
+    --color-sand-800: #73452c;
+    --color-sand-900: #603a27;
+
+    --color-ink-900: #0b1f2a;
+    --color-ink-800: #112d3a;
+    --color-ink-700: #1a3a47;
+
+    --color-accent: var(--color-brand-600);
+    --color-accent-content: var(--color-brand-700);
+    --color-accent-foreground: var(--color-white);
+
+    --shadow-card: 0 18px 40px -24px rgb(9 45 42 / 0.35);
+    --shadow-float: 0 24px 60px -30px rgb(9 45 42 / 0.45);
+}
+
+@layer theme {
+    .dark {
+        --color-accent: var(--color-brand-400);
+        --color-accent-content: var(--color-brand-300);
+        --color-accent-foreground: var(--color-brand-950);
+    }
+}
+
+@layer base {
+
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply antialiased text-ink-900;
+    }
+
+    ::selection {
+        @apply bg-brand-200 text-brand-950;
+    }
+}
+
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply  !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+@layer components {
+    .shell {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .card {
+        @apply rounded-2xl border border-zinc-200/80 bg-white shadow-[var(--shadow-card)];
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 bg-brand-600 text-white hover:bg-brand-700;
+    }
+
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 border border-zinc-200 bg-white text-ink-900 hover:border-brand-200 hover:bg-brand-50;
+    }
+
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 bg-red-600 text-white hover:bg-red-700;
+    }
+
+    .btn-sm {
+        @apply px-3 py-1.5 text-xs;
+    }
+
+    .field {
+        @apply w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-xs transition placeholder:text-zinc-400 focus:border-brand-500 focus:outline-hidden focus:ring-2 focus:ring-brand-500/20;
+    }
+
+    .field-label {
+        @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-zinc-500;
+    }
+
+    .badge {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide;
+    }
+
+    .badge-success {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100;
+    }
+
+    .badge-warning {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide bg-amber-50 text-amber-700 ring-1 ring-amber-100;
+    }
+
+    .badge-danger {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide bg-red-50 text-red-700 ring-1 ring-red-100;
+    }
+
+    .badge-neutral {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide bg-zinc-100 text-zinc-600 ring-1 ring-zinc-200;
+    }
+
+    .badge-info {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide bg-sky-50 text-sky-700 ring-1 ring-sky-100;
+    }
+
+    .data-table {
+        @apply w-full border-collapse text-left text-sm;
+    }
+
+    .data-table thead th {
+        @apply border-b border-zinc-200 px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-zinc-500;
+    }
+
+    .data-table tbody td {
+        @apply border-b border-zinc-100 px-4 py-3.5 align-middle text-zinc-700;
+    }
+
+    .data-table tbody tr:hover {
+        @apply bg-zinc-50/60;
+    }
+
+    .sidebar-link {
+        @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-600 transition hover:bg-brand-50 hover:text-brand-800;
+    }
+
+    .sidebar-link-active {
+        @apply bg-brand-600 text-white shadow-sm hover:bg-brand-600 hover:text-white;
+    }
+
+    .nav-link {
+        @apply text-sm font-medium text-ink-800 transition hover:text-brand-700;
+    }
+
+    .stat-label {
+        @apply text-xs font-semibold uppercase tracking-wider text-zinc-500;
+    }
+
+    .stat-value {
+        @apply mt-1 text-2xl font-semibold tracking-tight text-ink-900;
+    }
+
+    .section-title {
+        @apply text-lg font-semibold tracking-tight text-ink-900;
+    }
+
+    /* Availability calendar */
+    .cal-grid {
+        @apply grid grid-cols-7 gap-1 text-center text-xs;
+    }
+
+    .cal-head {
+        @apply py-2 text-[11px] font-semibold uppercase tracking-wide text-zinc-400;
+    }
+
+    .cal-day {
+        @apply relative flex aspect-square flex-col items-center justify-center rounded-xl text-sm font-medium text-zinc-700 transition;
+    }
+
+    .cal-day:hover:not(:disabled) {
+        @apply bg-brand-50 text-brand-800;
+    }
+
+    .cal-day-muted {
+        @apply text-zinc-300;
+    }
+
+    .cal-day-unavailable {
+        @apply cursor-not-allowed bg-zinc-100 text-zinc-300 line-through hover:bg-zinc-100 hover:text-zinc-300;
+    }
+
+    .cal-day-in-range {
+        @apply rounded-none bg-brand-50 text-brand-800;
+    }
+
+    .cal-day-edge {
+        @apply bg-brand-600 text-white hover:bg-brand-700 hover:text-white;
+    }
+
+    .cal-day-today::after {
+        @apply absolute bottom-1.5 h-1 w-1 rounded-full bg-brand-500 content-[''];
+    }
+
+    .cal-day-edge.cal-day-today::after {
+        @apply bg-white;
+    }
+
+    .timeline-dot {
+        @apply mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-500 ring-4 ring-brand-50;
+    }
+}
+
+/* Hide number input spinners */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
