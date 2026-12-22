@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Middleware\EnsureActiveSubscription;
+use App\Http\Middleware\EnsureBusinessApproved;
+use App\Http\Middleware\EnsurePublicAuthIsClosedDuringPreLaunch;
+use App\Http\Middleware\EnsureUserRole;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,10 +17,20 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'role' => \App\Http\Middleware\EnsureUserRole::class,
-            'business' => \App\Http\Middleware\EnsureBusinessApproved::class,
-            'subscription' => \App\Http\Middleware\EnsureActiveSubscription::class,
+            'role' => EnsureUserRole::class,
+            'business' => EnsureBusinessApproved::class,
+            'subscription' => EnsureActiveSubscription::class,
         ]);
+
+        $middleware->web(append: [
+            EnsurePublicAuthIsClosedDuringPreLaunch::class,
+        ]);
+
+        $middleware->redirectGuestsTo(
+            fn (Request $request) => $request->is('admin', 'admin/*')
+                ? route('admin.login')
+                : route('login'),
+        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

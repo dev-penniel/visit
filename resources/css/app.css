@@ -23,18 +23,18 @@
     --color-zinc-900: #171717;
     --color-zinc-950: #0a0a0a;
 
-    /* BookStay brand palette */
-    --color-brand-50: #eefaf6;
-    --color-brand-100: #d5f3ea;
-    --color-brand-200: #aee7d8;
-    --color-brand-300: #79d3c0;
-    --color-brand-400: #43b8a3;
-    --color-brand-500: #239c8a;
-    --color-brand-600: #147d71;
-    --color-brand-700: #12645c;
-    --color-brand-800: #12504b;
-    --color-brand-900: #11423e;
-    --color-brand-950: #062521;
+    /* BookStay brand palette - primary #000000 */
+    --color-brand-50: #f7f7f7;
+    --color-brand-100: #eeeeee;
+    --color-brand-200: #d9d9d9;
+    --color-brand-300: #b3b3b3;
+    --color-brand-400: #8c8c8c;
+    --color-brand-500: #4d4d4d;
+    --color-brand-600: #000000;
+    --color-brand-700: #1a1a1a;
+    --color-brand-800: #262626;
+    --color-brand-900: #171717;
+    --color-brand-950: #0a0a0a;
 
     --color-sand-50: #fbf8f1;
     --color-sand-100: #f5eddc;
@@ -47,16 +47,16 @@
     --color-sand-800: #73452c;
     --color-sand-900: #603a27;
 
-    --color-ink-900: #0b1f2a;
-    --color-ink-800: #112d3a;
-    --color-ink-700: #1a3a47;
+    --color-ink-900: #09090b;
+    --color-ink-800: #18181b;
+    --color-ink-700: #27272a;
 
     --color-accent: var(--color-brand-600);
     --color-accent-content: var(--color-brand-700);
     --color-accent-foreground: var(--color-white);
 
-    --shadow-card: 0 18px 40px -24px rgb(9 45 42 / 0.35);
-    --shadow-float: 0 24px 60px -30px rgb(9 45 42 / 0.45);
+    --shadow-card: 0 18px 40px -24px rgb(0 0 0 / 0.22);
+    --shadow-float: 0 24px 60px -30px rgb(0 0 0 / 0.32);
 }
 
 @layer theme {

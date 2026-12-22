@@ -102,8 +102,12 @@ unset($__componentSlots);
 unset($__split);
 ?>
                     <?php else: ?>
-                        <a href="<?php echo e(route('login')); ?>" class="btn-ghost btn-sm">Sign in</a>
-                        <a href="<?php echo e(route('register')); ?>" class="hidden btn-primary btn-sm sm:inline-flex">Create account</a>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(\App\Models\PlatformSetting::isLaunched()): ?>
+                            <a href="<?php echo e(route('login')); ?>" class="btn-ghost btn-sm">Sign in</a>
+                            <a href="<?php echo e(route('register')); ?>" class="hidden btn-primary btn-sm sm:inline-flex">Create account</a>
+                        <?php else: ?>
+                            <a href="<?php echo e(route('home')); ?>" class="btn-primary btn-sm">Get launch updates</a>
+                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                     <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                 </div>
             </div>
@@ -163,7 +167,9 @@ unset($__split);
                     <ul class="mt-4 space-y-2.5 text-sm text-zinc-600">
                         <li><a href="<?php echo e(route('partner.register')); ?>" class="hover:text-brand-700">List your property</a></li>
                         <li><a href="<?php echo e(route('partner.register')); ?>" class="hover:text-brand-700">Partner subscriptions</a></li>
-                        <li><a href="<?php echo e(route('login')); ?>" class="hover:text-brand-700">Partner sign in</a></li>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(\App\Models\PlatformSetting::isLaunched()): ?>
+                            <li><a href="<?php echo e(route('login')); ?>" class="hover:text-brand-700">Partner sign in</a></li>
+                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                     </ul>
                 </div>
             </div>

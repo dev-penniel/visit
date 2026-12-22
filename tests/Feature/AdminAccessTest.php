@@ -14,7 +14,7 @@ beforeEach(function () {
 });
 
 test('guests are redirected away from the admin area', function () {
-    $this->get(route('admin.dashboard'))->assertRedirect(route('login'));
+    $this->get(route('admin.dashboard'))->assertRedirect(route('admin.login'));
 });
 
 test('customers cannot access the admin area', function () {
@@ -47,6 +47,7 @@ test('platform admins can open every admin section', function () {
         'admin.plans.index',
         'admin.subscription-payments.index',
         'admin.customers.index',
+        'admin.registrations.index',
         'admin.settings.edit',
         'admin.activity.index',
     ] as $route) {

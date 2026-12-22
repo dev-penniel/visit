@@ -225,8 +225,13 @@ new #[Layout('layouts.public')] #[Title('Become a BookStay partner')] class exte
                 </button>
 
                 <p class="text-center text-[11px] text-zinc-500">
-                    Already have an account?
-                    <a href="{{ route('login') }}" class="font-semibold text-brand-700 hover:underline">Sign in</a>
+                    @if (\App\Models\PlatformSetting::isLaunched())
+                        Already have an account?
+                        <a href="{{ route('login') }}" class="font-semibold text-brand-700 hover:underline">Sign in</a>
+                    @else
+                        Want launch updates instead?
+                        <a href="{{ route('home') }}" class="font-semibold text-brand-700 hover:underline">Join the list</a>
+                    @endif
                 </p>
             </form>
         </div>

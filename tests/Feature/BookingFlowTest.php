@@ -208,8 +208,8 @@ test('the booking form creates a pending booking via livewire', function () {
 
     Livewire::actingAs($customer)
         ->test('pages::booking-form', ['property' => $property, 'room' => $room])
-        ->set('check_in', '2026-12-10')
-        ->set('check_out', '2026-12-12')
+        ->set('check_in', now()->addDays(2)->toDateString())
+        ->set('check_out', now()->addDays(4)->toDateString())
         ->set('guest_phone', '+27 82 333 4444')
         ->call('submit')
         ->assertHasNoErrors();

@@ -1,7 +1,10 @@
 <?php
 
+use App\Http\Controllers\AdminLoginController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\PreRegistrationController;
 use App\Http\Controllers\SubscriptionPaymentProofController;
+use App\Http\Middleware\RedirectLaunchedHomeToMarketplace;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -10,7 +13,23 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::livewire('/', 'pages::home')->name('home');
+Route::livewire('/', 'pages::home')
+    ->name('home')
+    ->middleware(RedirectLaunchedHomeToMarketplace::class);
+Route::livewire('marketplace', 'pages::marketplace')->name('marketplace');
+
+Route::middleware('guest')->group(function () {
+    Route::get('register', [PreRegistrationController::class, 'create'])->name('register');
+    Route::post('register', [PreRegistrationController::class, 'store'])
+        ->middleware('throttle:10,1')
+        ->name('register.store');
+
+    Route::get('admin/login', [AdminLoginController::class, 'create'])->name('admin.login');
+    Route::post('admin/login', [AdminLoginController::class, 'store'])
+        ->middleware('throttle:6,1')
+        ->name('admin.login.store');
+});
+
 Route::livewire('search', 'pages::search')->name('search');
 Route::livewire('properties/{property:slug}', 'pages::property')->name('properties.show');
 
@@ -81,6 +100,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:platform_admin
     Route::get('subscription-payments/{subscriptionPayment}/proof', [SubscriptionPaymentProofController::class, 'show'])
         ->name('subscription-payments.proof');
     Route::livewire('customers', 'pages::admin.customers')->name('customers.index');
+    Route::livewire('registrations', 'pages::admin.registrations')->name('registrations.index');
     Route::livewire('settings', 'pages::admin.settings')->name('settings.edit');
     Route::livewire('activity', 'pages::admin.activity')->name('activity.index');
 });

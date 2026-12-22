@@ -44,6 +44,7 @@ unset($__defined_vars, $__key, $__value); ?>
             ['label' => 'Subscription payments', 'icon' => 'credit-card', 'route' => 'admin.subscription-payments.index', 'active' => 'admin.subscription-payments.*'],
             ['label' => 'Subscription plans', 'icon' => 'sparkles', 'route' => 'admin.plans.index', 'active' => 'admin.plans.*'],
             ['label' => 'Customers', 'icon' => 'users', 'route' => 'admin.customers.index', 'active' => 'admin.customers.*'],
+            ['label' => 'Registered users', 'icon' => 'mail', 'route' => 'admin.registrations.index', 'active' => 'admin.registrations.*'],
             ['label' => 'Activity log', 'icon' => 'shield', 'route' => 'admin.activity.index', 'active' => 'admin.activity.*'],
             ['label' => 'Platform settings', 'icon' => 'cog', 'route' => 'admin.settings.edit', 'active' => 'admin.settings.*'],
         ],

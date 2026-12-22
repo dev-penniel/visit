@@ -261,8 +261,13 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
                 </button>
 
                 <p class="text-center text-[11px] text-zinc-500">
-                    Already have an account?
-                    <a href="<?php echo e(route('login')); ?>" class="font-semibold text-brand-700 hover:underline">Sign in</a>
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(\App\Models\PlatformSetting::isLaunched()): ?>
+                        Already have an account?
+                        <a href="<?php echo e(route('login')); ?>" class="font-semibold text-brand-700 hover:underline">Sign in</a>
+                    <?php else: ?>
+                        Want launch updates instead?
+                        <a href="<?php echo e(route('home')); ?>" class="font-semibold text-brand-700 hover:underline">Join the list</a>
+                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                 </p>
             </form>
         </div>

@@ -32,10 +32,14 @@ function marketplaceFixture(array $propertyAttributes = []): array
     return [$business, $property, $room];
 }
 
-test('the home page renders featured marketplace properties', function () {
+test('the home page redirects to the marketplace and renders featured properties after launch', function () {
+    $this->launchPlatform();
+
     [, $property] = marketplaceFixture(['is_featured' => true]);
 
-    $this->get(route('home'))
+    $this->get(route('home'))->assertRedirect(route('marketplace'));
+
+    $this->get(route('marketplace'))
         ->assertOk()
         ->assertSee($property->name);
 });
@@ -87,13 +91,17 @@ test('the property page renders its active rooms', function () {
         ->assertSee($room->name);
 });
 
-test('guests can open the login page', function () {
+test('guests can open the login and registration pages after launch', function () {
+    $this->launchPlatform();
+
     $this->get(route('login'))->assertOk();
 
     $this->get(route('register'))->assertOk();
 });
 
-test('the partner registration page is reachable by guests', function () {
+test('the partner registration page is reachable by guests after launch', function () {
+    $this->launchPlatform();
+
     $this->get(route('partner.register'))
         ->assertOk()
         ->assertSee('List your property');

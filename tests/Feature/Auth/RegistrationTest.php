@@ -1,21 +1,26 @@
 <?php
 
-use Laravel\Fortify\Features;
+use App\Enums\UserRole;
+use App\Models\User;
 
-beforeEach(function () {
-    $this->skipUnlessFortifyHas(Features::registration());
+test('registration screen redirects to the coming soon page before launch', function () {
+    $this->get(route('register'))->assertRedirect(route('home'));
 });
 
-test('registration screen can be rendered', function () {
-    $response = $this->get(route('register'));
+test('registration screen can be rendered after launch', function () {
+    $this->launchPlatform();
 
-    $response->assertOk();
+    $this->get(route('register'))
+        ->assertOk()
+        ->assertSee('Create an account');
 });
 
-test('new users can register', function () {
+test('new users can register after launch', function () {
+    $this->launchPlatform();
+
     $response = $this->post(route('register.store'), [
         'name' => 'John Doe',
-        'email' => 'test@example.com',
+        'email' => 'John@Example.com',
         'password' => 'password',
         'password_confirmation' => 'password',
     ]);
@@ -24,4 +29,10 @@ test('new users can register', function () {
         ->assertRedirect(route('dashboard', absolute: false));
 
     $this->assertAuthenticated();
+
+    $user = User::query()->sole();
+
+    expect($user->name)->toBe('John Doe')
+        ->and($user->email)->toBe('john@example.com')
+        ->and($user->role)->toBe(UserRole::Customer);
 });

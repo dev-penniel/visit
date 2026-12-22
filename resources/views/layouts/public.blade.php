@@ -32,8 +32,12 @@
 
                         <livewire:pages::logout-button button-class="btn-primary btn-sm" label="Sign out" />
                     @else
-                        <a href="{{ route('login') }}" class="btn-ghost btn-sm">Sign in</a>
-                        <a href="{{ route('register') }}" class="hidden btn-primary btn-sm sm:inline-flex">Create account</a>
+                        @if (\App\Models\PlatformSetting::isLaunched())
+                            <a href="{{ route('login') }}" class="btn-ghost btn-sm">Sign in</a>
+                            <a href="{{ route('register') }}" class="hidden btn-primary btn-sm sm:inline-flex">Create account</a>
+                        @else
+                            <a href="{{ route('home') }}" class="btn-primary btn-sm">Get launch updates</a>
+                        @endif
                     @endauth
                 </div>
             </div>
@@ -71,7 +75,9 @@
                     <ul class="mt-4 space-y-2.5 text-sm text-zinc-600">
                         <li><a href="{{ route('partner.register') }}" class="hover:text-brand-700">List your property</a></li>
                         <li><a href="{{ route('partner.register') }}" class="hover:text-brand-700">Partner subscriptions</a></li>
-                        <li><a href="{{ route('login') }}" class="hover:text-brand-700">Partner sign in</a></li>
+                        @if (\App\Models\PlatformSetting::isLaunched())
+                            <li><a href="{{ route('login') }}" class="hover:text-brand-700">Partner sign in</a></li>
+                        @endif
                     </ul>
                 </div>
             </div>

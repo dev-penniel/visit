@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 
 class PlatformSetting extends Model
@@ -20,5 +21,27 @@ class PlatformSetting extends Model
     {
         static::updateOrCreate(['key' => $key], ['value' => $value]);
         Cache::forget('setting.'.$key);
+    }
+
+    public static function isLaunched(): bool
+    {
+        return static::query()
+            ->where('key', 'launched_at')
+            ->whereNotNull('value')
+            ->exists();
+    }
+
+    public static function launchedAt(): ?Carbon
+    {
+        $value = static::get('launched_at');
+
+        return filled($value) ? Carbon::parse($value) : null;
+    }
+
+    public static function launchAnnouncementSentAt(): ?Carbon
+    {
+        $value = static::get('launch_announcement_sent_at');
+
+        return filled($value) ? Carbon::parse($value) : null;
     }
 }
