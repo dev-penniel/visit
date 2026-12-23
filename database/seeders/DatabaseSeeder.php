@@ -50,74 +50,74 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $admin = User::factory()->platformAdmin()->create([
-            'name' => 'Naledi Khumalo',
-            'email' => 'admin@bookstay.test',
+            'name' => 'Lynn Scott',
+            'email' => 'lynn@visitsafrica.org.za',
             'phone' => '+27 11 555 0100',
         ]);
 
-        $owners = [
-            'azure' => User::factory()->businessAdmin()->create([
-                'name' => 'Thandi Mahlangu',
-                'email' => 'owner@bookstay.test',
-                'phone' => '+27 21 555 0142',
-            ]),
-            'acacia' => User::factory()->businessAdmin()->create([
-                'name' => 'Amina Ochieng',
-                'email' => 'owner.acacia@bookstay.test',
-                'phone' => '+254 20 555 0188',
-            ]),
-            'umoya' => User::factory()->businessAdmin()->create([
-                'name' => 'Sipho Ndlovu',
-                'email' => 'owner.umoya@bookstay.test',
-                'phone' => '+27 10 555 0177',
-            ]),
-            'pending' => User::factory()->businessAdmin()->create([
-                'name' => 'Lena Brandt',
-                'email' => 'owner.kalahari@bookstay.test',
-                'phone' => '+264 61 555 0123',
-            ]),
-        ];
+        // $owners = [
+        //     'azure' => User::factory()->businessAdmin()->create([
+        //         'name' => 'Thandi Mahlangu',
+        //         'email' => 'owner@bookstay.test',
+        //         'phone' => '+27 21 555 0142',
+        //     ]),
+        //     'acacia' => User::factory()->businessAdmin()->create([
+        //         'name' => 'Amina Ochieng',
+        //         'email' => 'owner.acacia@bookstay.test',
+        //         'phone' => '+254 20 555 0188',
+        //     ]),
+        //     'umoya' => User::factory()->businessAdmin()->create([
+        //         'name' => 'Sipho Ndlovu',
+        //         'email' => 'owner.umoya@bookstay.test',
+        //         'phone' => '+27 10 555 0177',
+        //     ]),
+        //     'pending' => User::factory()->businessAdmin()->create([
+        //         'name' => 'Lena Brandt',
+        //         'email' => 'owner.kalahari@bookstay.test',
+        //         'phone' => '+264 61 555 0123',
+        //     ]),
+        // ];
 
-        $customers = collect([
-            User::factory()->customer()->create([
-                'name' => 'Jordan Daniels',
-                'email' => 'customer@bookstay.test',
-                'phone' => '+27 82 555 0199',
-            ]),
-        ]);
+        // $customers = collect([
+        //     User::factory()->customer()->create([
+        //         'name' => 'Jordan Daniels',
+        //         'email' => 'customer@bookstay.test',
+        //         'phone' => '+27 82 555 0199',
+        //     ]),
+        // ]);
 
-        $customerNames = [
-            ['Zanele Dlamini', 'zanele.dlamini@example.com'],
-            ['Kwame Mensah', 'kwame.mensah@example.com'],
-            ['Aisha Patel', 'aisha.patel@example.com'],
-            ['Liam O\'Connor', 'liam.oconnor@example.com'],
-            ['Fatima Hassan', 'fatima.hassan@example.com'],
-            ['Tendai Moyo', 'tendai.moyo@example.com'],
-            ['Noah van Wyk', 'noah.vanwyk@example.com'],
-            ['Chloe Dubois', 'chloe.dubois@example.com'],
-            ['Ethan Naidoo', 'ethan.naidoo@example.com'],
-            ['Grace Wanjiku', 'grace.wanjiku@example.com'],
-            ['Michael Adeyemi', 'michael.adeyemi@example.com'],
-            ['Sofia Almeida', 'sofia.almeida@example.com'],
-        ];
+        // $customerNames = [
+        //     ['Zanele Dlamini', 'zanele.dlamini@example.com'],
+        //     ['Kwame Mensah', 'kwame.mensah@example.com'],
+        //     ['Aisha Patel', 'aisha.patel@example.com'],
+        //     ['Liam O\'Connor', 'liam.oconnor@example.com'],
+        //     ['Fatima Hassan', 'fatima.hassan@example.com'],
+        //     ['Tendai Moyo', 'tendai.moyo@example.com'],
+        //     ['Noah van Wyk', 'noah.vanwyk@example.com'],
+        //     ['Chloe Dubois', 'chloe.dubois@example.com'],
+        //     ['Ethan Naidoo', 'ethan.naidoo@example.com'],
+        //     ['Grace Wanjiku', 'grace.wanjiku@example.com'],
+        //     ['Michael Adeyemi', 'michael.adeyemi@example.com'],
+        //     ['Sofia Almeida', 'sofia.almeida@example.com'],
+        // ];
 
-        foreach ($customerNames as [$name, $email]) {
-            $customers->push(User::factory()->customer()->create([
-                'name' => $name,
-                'email' => $email,
-            ]));
-        }
+        // foreach ($customerNames as [$name, $email]) {
+        //     $customers->push(User::factory()->customer()->create([
+        //         'name' => $name,
+        //         'email' => $email,
+        //     ]));
+        // }
 
         $this->seedSettings();
 
         $plans = $this->seedPlans();
-        $businesses = $this->seedBusinesses($owners, $plans);
+        // $businesses = $this->seedBusinesses($owners, $plans);
 
-        $this->seedPropertiesAndRooms($businesses);
-        $this->seedBookings($businesses, $customers);
-        $this->seedSubscriptionPayments($businesses, $plans);
-        $this->seedActivity($admin, $businesses);
-        $this->seedNotifications($admin, $owners, $customers);
+        // $this->seedPropertiesAndRooms($businesses);
+        // $this->seedBookings($businesses, $customers);
+        // $this->seedSubscriptionPayments($businesses, $plans);
+        // $this->seedActivity($admin, $businesses);
+        // $this->seedNotifications($admin, $owners, $customers);
     }
 
     private function seedSettings(): void
@@ -125,10 +125,10 @@ class DatabaseSeeder extends Seeder
         $settings = [
             'currency' => 'USD',
             'bank_name' => 'First National Bank',
-            'bank_account_name' => 'BookStay Escrow',
+            'bank_account_name' => 'Visit',
             'bank_account_number' => '6201 4455 8890',
             'payment_instructions' => 'Transfer the exact booking total and use your booking reference as the payment reference. Upload proof of payment on the booking page so the property can verify your stay.',
-            'support_email' => 'support@bookstay.test',
+            'support_email' => 'support@visitsafrica.org.ls',
             'support_phone' => '+27 11 555 0100',
         ];
 
