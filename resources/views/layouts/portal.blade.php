@@ -46,9 +46,8 @@
             <aside class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full border-r border-zinc-200 bg-white transition-transform duration-200 lg:translate-x-0"
                    :class="sidebar ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'">
                 <div class="flex h-16 items-center justify-between border-b border-zinc-100 px-5">
-                    <a href="{{ $user?->dashboardUrl() ?? route('home') }}" class="flex items-center gap-2.5">
-                        <x-brand-mark />
-                        <span class="text-lg font-bold tracking-tight text-ink-900">Book<span class="text-brand-600">Stay</span></span>
+                    <a href="{{ $user?->dashboardUrl() ?? route('home') }}" class="flex items-center gap-2.5 pt-6">
+                        <livewire:black-logo />
                     </a>
                     <button type="button" class="rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 lg:hidden" @click="sidebar = false">
                         <x-ui.icon name="x" class="size-5" />

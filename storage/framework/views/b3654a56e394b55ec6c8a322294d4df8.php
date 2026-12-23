@@ -77,30 +77,33 @@ unset($__defined_vars, $__key, $__value); ?>
             <aside class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full border-r border-zinc-200 bg-white transition-transform duration-200 lg:translate-x-0"
                    :class="sidebar ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'">
                 <div class="flex h-16 items-center justify-between border-b border-zinc-100 px-5">
-                    <a href="<?php echo e($user?->dashboardUrl() ?? route('home')); ?>" class="flex items-center gap-2.5">
-                        <?php if (isset($component)) { $__componentOriginal282477a66be4db050d8fe3eab27ef4c6 = $component; } ?>
-<?php if (isset($attributes)) { $__attributesOriginal282477a66be4db050d8fe3eab27ef4c6 = $attributes; } ?>
-<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.brand-mark','data' => []] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
-<?php $component->withName('brand-mark'); ?>
-<?php if ($component->shouldRender()): ?>
-<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
-<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
-<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
-<?php endif; ?>
-<?php $component->withAttributes([]); ?>
-<?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::processComponentKey($component); ?>
+                    <a href="<?php echo e($user?->dashboardUrl() ?? route('home')); ?>" class="flex items-center gap-2.5 pt-6">
+                        <?php
+$__split = function ($name, $params = []) {
+    return [$name, $params];
+};
+[$__name, $__params] = $__split('black-logo', []);
 
-<?php echo $__env->renderComponent(); ?>
-<?php endif; ?>
-<?php if (isset($__attributesOriginal282477a66be4db050d8fe3eab27ef4c6)): ?>
-<?php $attributes = $__attributesOriginal282477a66be4db050d8fe3eab27ef4c6; ?>
-<?php unset($__attributesOriginal282477a66be4db050d8fe3eab27ef4c6); ?>
-<?php endif; ?>
-<?php if (isset($__componentOriginal282477a66be4db050d8fe3eab27ef4c6)): ?>
-<?php $component = $__componentOriginal282477a66be4db050d8fe3eab27ef4c6; ?>
-<?php unset($__componentOriginal282477a66be4db050d8fe3eab27ef4c6); ?>
-<?php endif; ?>
-                        <span class="text-lg font-bold tracking-tight text-ink-900">Book<span class="text-brand-600">Stay</span></span>
+$__keyOuter = $__key ?? null;
+
+$__key = null;
+$__componentSlots = [];
+
+$__key ??= \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::generateKey('lw-2917894168-0', $__key);
+
+$__html = app('livewire')->mount($__name, $__params, $__key, $__componentSlots);
+
+echo $__html;
+
+unset($__html);
+unset($__key);
+$__key = $__keyOuter;
+unset($__keyOuter);
+unset($__name);
+unset($__params);
+unset($__componentSlots);
+unset($__split);
+?>
                     </a>
                     <button type="button" class="rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 lg:hidden" @click="sidebar = false">
                         <?php if (isset($component)) { $__componentOriginal56804098dcf376a0e2227cb77b6cd00a = $component; } ?>
@@ -249,7 +252,7 @@ $__keyOuter = $__key ?? null;
 $__key = null;
 $__componentSlots = [];
 
-$__key ??= \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::generateKey('lw-2917894168-0', $__key);
+$__key ??= \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::generateKey('lw-2917894168-1', $__key);
 
 $__html = app('livewire')->mount($__name, $__params, $__key, $__componentSlots);
 
@@ -313,7 +316,7 @@ $__keyOuter = $__key ?? null;
 $__key = null;
 $__componentSlots = [];
 
-$__key ??= \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::generateKey('lw-2917894168-1', $__key);
+$__key ??= \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::generateKey('lw-2917894168-2', $__key);
 
 $__html = app('livewire')->mount($__name, $__params, $__key, $__componentSlots);
 
