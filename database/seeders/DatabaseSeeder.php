@@ -123,7 +123,7 @@ class DatabaseSeeder extends Seeder
     private function seedSettings(): void
     {
         $settings = [
-            'currency' => 'USD',
+            'currency' => 'ZAR',
             'bank_name' => 'First National Bank',
             'bank_account_name' => 'Visit',
             'bank_account_number' => '6201 4455 8890',
